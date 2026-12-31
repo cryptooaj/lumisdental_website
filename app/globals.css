@@ -5,8 +5,9 @@ body{color:var(--text);font-family:var(--font-vazirmatn),sans-serif}
 .page{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 0 0,rgba(175,119,43,.10),transparent 30%),radial-gradient(ellipse at 100% 100%,rgba(175,119,43,.09),transparent 30%),linear-gradient(135deg,#080705,#030302 52%,#080705)}
 .page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;background:repeating-linear-gradient(125deg,transparent 0 110px,rgba(255,255,255,.018) 111px,transparent 114px)}
 .page:after{content:"";position:absolute;z-index:1;inset:18px 12px;border:1px solid rgba(218,171,91,.30);border-radius:28px;pointer-events:none;box-shadow:inset 0 0 22px rgba(201,166,109,.018)}
-.content{position:relative;z-index:2;width:min(100%,680px);margin:auto;padding:25px 17px 48px}
-.brand{text-align:center}.logo{position:relative;width:min(86%,360px);aspect-ratio:964 / 905;overflow:hidden;margin:0 auto 16px;mix-blend-mode:screen}.logo img{position:absolute;display:block;width:130.083%;max-width:none;height:auto;left:-15.0415%;top:-16.0221%}
+.content{position:relative;width:min(100%,680px);margin:auto;padding:25px 17px 48px}
+.content > *{position:relative;z-index:2}
+.brand{text-align:center;mix-blend-mode:screen}.logo{position:relative;width:min(86%,360px);aspect-ratio:964 / 905;overflow:hidden;margin:0 auto 16px}.logo img{position:absolute;display:block;width:130.083%;max-width:none;height:auto;left:-15.0415%;top:-16.0221%}
 .heading{display:flex;align-items:center;gap:15px;margin:0 7px 25px;direction:ltr}.heading span,.contact-heading span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}.heading span:last-child,.contact-heading span:last-child{background:linear-gradient(90deg,var(--line),transparent)}
 h1{margin:0;color:var(--gold2);font:600 clamp(28px,7vw,40px)/1 var(--font-cormorant),serif;letter-spacing:.2em;white-space:nowrap;direction:ltr}
 .price-list{width:100%}.price-header,.price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;direction:ltr}.price-header{padding:0 8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:#d9c09a}.price-header span:last-child{text-align:right;white-space:nowrap}
@@ -20,3 +21,35 @@ h1{margin:0;color:var(--gold2);font:600 clamp(28px,7vw,40px)/1 var(--font-cormor
 .spark{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:#f4cf86;box-shadow:0 0 7px #e4b765,0 0 14px rgba(223,185,111,.36)}.spark-a{top:82px;right:35px}.spark-b{bottom:82px;left:34px}
 @media(min-width:700px){.content{padding:43px 34px 62px}.logo{width:350px}.service,.price{font-size:15px}.price-row{min-height:60px}.price-header{font-size:13px}.page:after{inset:24px 22px;border-radius:32px}.contact-grid a,.contact-grid div{font-size:16px}.contact-icon{width:27px;height:27px;flex-basis:27px}}
 @media(max-width:380px){.content{padding-left:13px;padding-right:13px}.service,.price{font-size:13px}.price-row{gap:10px}.page:after{inset:10px 7px;border-radius:20px}.contact-grid a,.contact-grid div{font-size:14px}.contact-icon{width:23px;height:23px;flex-basis:23px}}
+/* Motion is ornamental only: the logo and gold accents settle once on entry.
+   Prices, headings, contact targets and the document flow remain static. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --lumis-ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+  .logo {
+    animation: lumis-logo-settle 280ms var(--lumis-ease-out) backwards;
+    transform-origin: center;
+  }
+  .heading span {
+    animation: lumis-rule-settle 240ms var(--lumis-ease-out) 60ms backwards;
+    transform-origin: right center;
+  }
+  .heading span:last-child { transform-origin: left center; }
+  /* A longer, single decorative fade on the existing frame, not UI timing. */
+  .page::after { animation: lumis-frame-light 680ms var(--lumis-ease-out) backwards; }
+  .vein-a, .vein-b { animation: lumis-vein-light 680ms var(--lumis-ease-out) backwards; }
+  .spark-a, .spark-b { animation: lumis-spark-light 680ms var(--lumis-ease-out) backwards; }
+  @keyframes lumis-logo-settle {
+    from { opacity: .9; transform: scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes lumis-rule-settle {
+    from { opacity: .75; transform: scaleX(.9); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes lumis-frame-light { from { opacity: .52; } to { opacity: 1; } }
+  @keyframes lumis-vein-light { from { opacity: .48; } to { opacity: .78; } }
+  @keyframes lumis-spark-light { from { opacity: .55; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .contact-grid a { transition: color 160ms ease; }
+}
