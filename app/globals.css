@@ -6,7 +6,7 @@ body{color:var(--text);font-family:var(--font-vazirmatn),sans-serif}
 .page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;background:repeating-linear-gradient(125deg,transparent 0 110px,rgba(255,255,255,.018) 111px,transparent 114px)}
 .page:after{content:"";position:absolute;z-index:1;inset:18px 12px;border:1px solid rgba(218,171,91,.30);border-radius:28px;pointer-events:none;box-shadow:inset 0 0 22px rgba(201,166,109,.018)}
 .content{position:relative;z-index:2;width:min(100%,680px);margin:auto;padding:25px 17px 48px}
-.brand{text-align:center}.logo{display:block;width:min(86%,360px);height:auto;margin:0 auto 3px;mix-blend-mode:screen;filter:saturate(.86) brightness(.95)}
+.brand{text-align:center}.logo{position:relative;width:min(86%,360px);aspect-ratio:964 / 905;overflow:hidden;margin:0 auto 16px;mix-blend-mode:screen}.logo img{position:absolute;display:block;width:130.083%;max-width:none;height:auto;left:-15.0415%;top:-16.0221%}
 .heading{display:flex;align-items:center;gap:15px;margin:0 7px 25px;direction:ltr}.heading span,.contact-heading span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}.heading span:last-child,.contact-heading span:last-child{background:linear-gradient(90deg,var(--line),transparent)}
 h1{margin:0;color:var(--gold2);font:600 clamp(28px,7vw,40px)/1 var(--font-cormorant),serif;letter-spacing:.2em;white-space:nowrap;direction:ltr}
 .price-list{width:100%}.price-header,.price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;direction:ltr}.price-header{padding:0 8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:#d9c09a}.price-header span:last-child{text-align:right;white-space:nowrap}
