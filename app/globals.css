@@ -2,12 +2,13 @@
 :root{--bg:#080706;--gold:#c9a66d;--gold2:#e1c48e;--line:rgba(201,166,109,.34);--faint:rgba(201,166,109,.17);--text:#eee5d8}
 html,body{margin:0;min-height:100%;background:var(--bg)}
 body{color:var(--text);font-family:var(--font-vazirmatn),sans-serif}
-.page{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 0 0,rgba(175,119,43,.10),transparent 30%),radial-gradient(ellipse at 100% 100%,rgba(175,119,43,.09),transparent 30%),linear-gradient(135deg,#080705,#030302 52%,#080705)}
-.page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;background:repeating-linear-gradient(125deg,transparent 0 110px,rgba(255,255,255,.018) 111px,transparent 114px)}
-.page:after{content:"";position:absolute;z-index:1;inset:18px 12px;border:1px solid rgba(218,171,91,.30);border-radius:28px;pointer-events:none;box-shadow:inset 0 0 22px rgba(201,166,109,.018)}
+/* Matte charcoal, warm grazing light and an understated metallic grain. */
+.page{--frame-x:12px;--frame-y:18px;--frame-radius:28px;position:relative;min-height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 2% 0%,rgba(182,132,79,.24),transparent 33%),radial-gradient(ellipse at 45% 13%,rgba(62,78,88,.18),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(159,112,54,.15),transparent 32%),linear-gradient(140deg,#171513,#0b0e11 30%,#090a0b 65%,#13110f)}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:url('/assets/lumis-grain.svg') repeat;background-size:180px 180px;mix-blend-mode:soft-light}
+.page:after{content:"";position:absolute;z-index:1;inset:var(--frame-y) var(--frame-x);border:1px solid rgba(226,191,126,.66);border-radius:var(--frame-radius);pointer-events:none;box-shadow:inset 0 0 18px rgba(201,166,109,.025)}
 .content{position:relative;width:min(100%,680px);margin:auto;padding:25px 17px 48px}
 .content > *{position:relative;z-index:2}
-.brand{text-align:center;mix-blend-mode:screen}.logo{position:relative;width:min(86%,360px);aspect-ratio:964 / 905;overflow:hidden;margin:0 auto 16px}.logo img{position:absolute;display:block;width:130.083%;max-width:none;height:auto;left:-15.0415%;top:-16.0221%}
+.brand{text-align:center;mix-blend-mode:screen}.brand:before{content:"";position:absolute;pointer-events:none;z-index:0;left:50%;top:0;width:min(86%,390px);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 32%,rgba(240,175,79,.18),transparent 60%);opacity:.2}.logo{position:relative;z-index:1;width:min(86%,360px);aspect-ratio:964 / 905;overflow:hidden;margin:0 auto 16px}.logo img{position:absolute;display:block;width:130.083%;max-width:none;height:auto;left:-15.0415%;top:-16.0221%}
 .heading{display:flex;align-items:center;gap:15px;margin:0 7px 25px;direction:ltr}.heading span,.contact-heading span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}.heading span:last-child,.contact-heading span:last-child{background:linear-gradient(90deg,var(--line),transparent)}
 h1{margin:0;color:var(--gold2);font:600 clamp(28px,7vw,40px)/1 var(--font-cormorant),serif;letter-spacing:.2em;white-space:nowrap;direction:ltr}
 .price-list{width:100%}.price-header,.price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;direction:ltr}.price-header{padding:0 8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:#d9c09a}.price-header span:last-child{text-align:right;white-space:nowrap}
@@ -16,39 +17,41 @@ h1{margin:0;color:var(--gold2);font:600 clamp(28px,7vw,40px)/1 var(--font-cormor
 .contact{margin-top:36px}.contact-heading{display:flex;align-items:center;gap:14px;margin:0 7px 21px;direction:ltr}.contact-heading h2{margin:0;color:#cdb27f;font:600 20px/1 var(--font-cormorant),serif;letter-spacing:.18em;white-space:nowrap;direction:ltr}
 .contact-grid{display:flex;flex-direction:column;align-items:center;gap:13px}.contact-grid a,.contact-grid div{display:flex;align-items:center;gap:12px;color:#e0c99f;text-decoration:none;font-size:15px;line-height:1.5;direction:ltr}.contact-grid a:hover{color:var(--gold2)}.contact-icon{display:block;width:25px;height:25px;flex:0 0 25px;object-fit:contain;object-position:center}.contact-grid a:focus-visible{outline:1px solid var(--gold2);outline-offset:4px;border-radius:3px}
 .footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:11px;margin-top:31px;color:#a88759;direction:ltr}.footer>span{width:43px;height:1px;background:var(--line)}.footer strong{font:500 22px/1 var(--font-cormorant),serif;letter-spacing:.28em;color:#c7a56d}.footer small{flex-basis:100%;text-align:center;margin-top:-5px;font-size:8px;letter-spacing:.3em}
-.vein{position:absolute;z-index:1;pointer-events:none;border:1px solid rgba(237,190,105,.70);border-radius:50%;filter:drop-shadow(0 0 3px rgba(230,177,83,.20));opacity:.78}.vein-a{width:310px;height:155px;left:-122px;top:-78px;transform:rotate(-29deg);border-right-color:transparent;border-bottom-color:transparent}.vein-a:before,.vein-a:after{content:"";position:absolute;border:1px solid rgba(237,190,105,.45);border-radius:50%}.vein-a:before{inset:14px -7px 16px 18px;transform:rotate(-15deg)}.vein-a:after{inset:28px 24px -7px -8px;transform:rotate(13deg)}
-.vein-b{width:340px;height:175px;right:-142px;bottom:-88px;transform:rotate(-29deg);border-left-color:transparent;border-top-color:transparent}.vein-b:before{content:"";position:absolute;inset:16px 15px 8px -10px;border:1px solid rgba(237,190,105,.48);border-radius:50%;transform:rotate(13deg)}.vein-c{width:240px;height:120px;left:-180px;top:26%;transform:rotate(72deg);opacity:.18}
-.spark{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:#f4cf86;box-shadow:0 0 7px #e4b765,0 0 14px rgba(223,185,111,.36)}.spark-a{top:82px;right:35px}.spark-b{bottom:82px;left:34px}
-@media(min-width:700px){.content{padding:43px 34px 62px}.logo{width:350px}.service,.price{font-size:15px}.price-row{min-height:60px}.price-header{font-size:13px}.page:after{inset:24px 22px;border-radius:32px}.contact-grid a,.contact-grid div{font-size:16px}.contact-icon{width:27px;height:27px;flex-basis:27px}}
-@media(max-width:380px){.content{padding-left:13px;padding-right:13px}.service,.price{font-size:13px}.price-row{gap:10px}.page:after{inset:10px 7px;border-radius:20px}.contact-grid a,.contact-grid div{font-size:14px}.contact-icon{width:23px;height:23px;flex-basis:23px}}
-/* Motion is ornamental only: the logo and gold accents settle once on entry.
-   Prices, headings, contact targets and the document flow remain static. */
+/* Recreated organic gold petals follow the rounded frame, not the content. */
+.petal-corner{position:absolute;z-index:1;pointer-events:none;width:clamp(96px,27vw,240px);aspect-ratio:240 / 260;background:url('/assets/lumis-petal-corner.svg') center / contain no-repeat;clip-path:inset(0 round var(--frame-radius) 0 0 0)}
+.petal-top{left:var(--frame-x);top:var(--frame-y);opacity:.95}
+.petal-bottom{right:var(--frame-x);bottom:var(--frame-y);transform:rotate(180deg);opacity:.58}
+@media(min-width:700px){.content{padding:43px 34px 62px}.logo{width:350px}.service,.price{font-size:15px}.price-row{min-height:60px}.price-header{font-size:13px}.page{--frame-x:22px;--frame-y:24px;--frame-radius:32px}.contact-grid a,.contact-grid div{font-size:16px}.contact-icon{width:27px;height:27px;flex-basis:27px}}
+@media(max-width:380px){.content{padding-left:13px;padding-right:13px}.service,.price{font-size:13px}.price-row{gap:10px}.page{--frame-x:7px;--frame-y:10px;--frame-radius:20px}.contact-grid a,.contact-grid div{font-size:14px}.contact-icon{width:23px;height:23px;flex-basis:23px}}
+/* Brand motion starts only when the original logo image has loaded. */
 @media (prefers-reduced-motion: no-preference) {
   :root { --lumis-ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
-  .logo {
-    animation: lumis-logo-settle 280ms var(--lumis-ease-out) backwards;
+  .brand[data-logo-ready="true"] .logo {
+    animation: lumis-logo-breathe 1800ms ease-in-out 180ms backwards;
     transform-origin: center;
+  }
+  .brand[data-logo-ready="true"]:before {
+    animation: lumis-logo-glow 1800ms ease-in-out 180ms backwards;
   }
   .heading span {
     animation: lumis-rule-settle 240ms var(--lumis-ease-out) 60ms backwards;
     transform-origin: right center;
   }
   .heading span:last-child { transform-origin: left center; }
-  /* A longer, single decorative fade on the existing frame, not UI timing. */
-  .page::after { animation: lumis-frame-light 680ms var(--lumis-ease-out) backwards; }
-  .vein-a, .vein-b { animation: lumis-vein-light 680ms var(--lumis-ease-out) backwards; }
-  .spark-a, .spark-b { animation: lumis-spark-light 680ms var(--lumis-ease-out) backwards; }
-  @keyframes lumis-logo-settle {
-    from { opacity: .9; transform: scale(.97); }
-    to { opacity: 1; transform: none; }
+  /* Once-only accents; the price list and background grain do not animate. */
+  .page::after { animation: lumis-frame-light 760ms var(--lumis-ease-out) backwards; }
+  .petal-top { animation: lumis-petal-light 1300ms var(--lumis-ease-out) backwards; }
+  @keyframes lumis-logo-breathe {
+    0%,100% { transform: none; }
+    45% { transform: translateY(-7px) scale(1.045); }
   }
+  @keyframes lumis-logo-glow { 0%,100% { opacity: .2; } 45% { opacity: 1; } }
   @keyframes lumis-rule-settle {
     from { opacity: .75; transform: scaleX(.9); }
     to { opacity: 1; transform: none; }
   }
   @keyframes lumis-frame-light { from { opacity: .52; } to { opacity: 1; } }
-  @keyframes lumis-vein-light { from { opacity: .48; } to { opacity: .78; } }
-  @keyframes lumis-spark-light { from { opacity: .55; } to { opacity: 1; } }
+  @keyframes lumis-petal-light { from { opacity: .4; } to { opacity: .95; } }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .contact-grid a { transition: color 160ms ease; }
