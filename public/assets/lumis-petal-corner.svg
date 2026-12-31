@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="150" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b88a4e" stop-opacity=".54"/><stop offset=".40" stop-color="#f3d9a1" stop-opacity=".93"/><stop offset=".65" stop-color="#d4a557"/><stop offset="1" stop-color="#e5c27b" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="32" y1="16" x2="92" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b48c59" stop-opacity=".02"/><stop offset=".44" stop-color="#ba8f56" stop-opacity=".18"/><stop offset="1" stop-color="#d0a158" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="petal2" x1="55" y1="8" x2="120" y2="166" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4d0a0" stop-opacity=".03"/><stop offset=".5" stop-color="#b68d5e" stop-opacity=".22"/><stop offset="1" stop-color="#facb7d" stop-opacity=".14"/>
+    </linearGradient>
+    <radialGradient id="glint" cx="0" cy="0" r="1" gradientTransform="translate(66 113) rotate(18) scale(28 19)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff5d5" stop-opacity=".90"/><stop offset=".17" stop-color="#f9d993" stop-opacity=".68"/><stop offset=".48" stop-color="#d58b39" stop-opacity=".23"/><stop offset="1" stop-color="#d58b39" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="url(#edge)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+    <path d="M2 239 C31 196 50 150 66 113 C45 159 32 213 2 239Z" fill="url(#petal)"/>
+    <path d="M66 113 C42 70 55 27 89 1 C78 40 77 81 66 113Z" fill="url(#petal)"/>
+    <path d="M66 113 C64 61 108 17 151 1 C140 46 111 87 66 113Z" fill="url(#petal2)"/>
+    <path d="M66 113 C123 41 185 9 238 1 C212 47 147 101 66 113Z" fill="url(#petal)"/>
+    <path d="M2 239 C29 176 69 114 151 1" stroke-width="2.1"/>
+  </g>
+  <g stroke="#e9c789" stroke-opacity=".36" stroke-linecap="round" stroke-width=".65">
+    <path d="M66 113 C51 69 76 24 89 1"/><path d="M66 113 C96 79 131 25 151 1"/><path d="M66 113 C116 80 165 51 203 22"/>
+  </g>
+  <ellipse cx="66" cy="113" rx="33" ry="25" fill="url(#glint)"/>
+</svg>
